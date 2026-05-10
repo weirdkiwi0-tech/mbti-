@@ -1,0 +1,719 @@
+/* ==========================================================================
+   CSS 변수: 테마 시스템 (다크/라이트/컬러풀)
+   ========================================================================== */
+   :root {
+    /* 기본 공통 변수 */
+    --border-radius-lg: 20px;
+    --border-radius-md: 12px;
+    --transition-speed: 0.3s;
+}
+
+/* 1. 다크 모드 (기본값) */
+body.theme-dark {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --primary-color: #1db954; /* 스포티파이 느낌의 그린 */
+    --surface-color: #282828;
+    --surface-hover: #3e3e3e;
+    --border-color: #333;
+}
+
+/* 2. 라이트 모드 */
+body.theme-light {
+    --bg-color: #f5f5f7;
+    --text-color: #1d1d1f;
+    --text-muted: #86868b;
+    --primary-color: #007aff; /* 애플 느낌의 블루 */
+    --surface-color: #ffffff;
+    --surface-hover: #e5e5ea;
+    --border-color: #d1d1d6;
+}
+
+/* 3. 컬러풀 모드 */
+body.theme-colorful {
+    --bg-color: #2a0a4a;
+    --text-color: #ffffff;
+    --text-muted: #e0b0ff;
+    --primary-color: #ff007f; /* 네온 핑크 */
+    --surface-color: rgba(255, 255, 255, 0.1);
+    --surface-hover: rgba(255, 255, 255, 0.2);
+    --border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   기본 설정 및 모바일 앱 레이아웃
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    /* 모바일 앱처럼 스크롤바 숨기기 (선택사항) */
+    overflow-x: hidden;
+}
+
+/* 전체 앱을 감싸는 컨테이너 (모바일 화면 비율 유지) */
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* 화면 숨김 처리 클래스 */
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    flex: 1;
+    padding: 20px;
+    padding-bottom: 80px; /* 하단 네비게이션 바 공간 확보 */
+    animation: fadeIn 0.5s ease;
+}
+
+/* ==========================================================================
+   1. 온보딩 (설문조사) 스타일
+   ========================================================================== */
+#onboarding-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.survey-step {
+    display: none; /* 기본적으로 숨김 */
+    animation: slideInRight 0.4s ease forwards;
+}
+
+.survey-step.active {
+    display: block; /* 활성화된 단계만 보임 */
+}
+
+.survey-step h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.survey-step p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.small-text {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+.small-text a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* 음악 취향 선택 버튼 그리드 */
+.taste-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.taste-btn, .theme-btn, .music-app-btn {
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    border: 2px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-color);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* 선택된 버튼 스타일 */
+.taste-btn.selected, .theme-btn.selected, .music-app-btn.selected {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* 공통 버튼 스타일 */
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 15px 20px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1;
+    transition: transform 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.secondary-btn {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   상단 네비게이션 & 검색
+   ========================================================================== */
+#top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-color);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.search-box {
+    position: relative;
+    flex: 0.8;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 40px 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+.search-box span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   2. 메인 홈 화면
+   ========================================================================== */
+.hero-recommendation {
+    margin-bottom: 30px;
+}
+
+.hero-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+.hero-card {
+    height: 250px;
+    border-radius: var(--border-radius-lg);
+    background: linear-gradient(45deg, var(--primary-color), #8a2be2);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.hero-card:active {
+    transform: scale(0.98);
+}
+
+.hero-info h2 {
+    color: white;
+    font-size: 1.5rem; /* 글씨 크기 조정 */
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-info p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* MBTI 곡들을 담는 컨테이너 (가로 스크롤) */
+#hero-songs-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 15px; /* 스크롤바 공간 확보를 위해 약간 넓힘 */
+}
+
+/* 각 MBTI 카드 스타일 오버라이드 */
+#hero-songs-container .hero-card {
+    min-width: 250px; /* 카드가 찌그러지지 않게 넓이 고정 */
+    height: 180px; /* 높이 약간 축소 */
+    flex-shrink: 0; 
+}
+
+.hero-info p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.1rem;
+}
+
+/* 가로 스크롤 플레이리스트 영역 */
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.scroll-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 15px;
+}
+
+/* 스크롤바 디자인 (크롬, 사파리 등) */
+.scroll-container::-webkit-scrollbar {
+    height: 8px; /* 가로 스크롤바 높이 */
+}
+
+.scroll-container::-webkit-scrollbar-track {
+    background: var(--surface-color); 
+    border-radius: 10px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+    background-color: var(--border-color); 
+    border-radius: 10px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted); 
+}
+
+.song-card {
+    min-width: 140px;
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius-md);
+    padding: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.song-card:hover {
+    background-color: var(--surface-hover);
+}
+
+.song-cover {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background-color: var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+
+.song-card h4 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. 설정 및 보관함 화면
+   ========================================================================== */
+.page-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.profile-card {
+    background-color: var(--surface-color);
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+    margin-bottom: 30px;
+}
+
+.profile-card h3 {
+    margin-bottom: 15px;
+}
+
+.profile-card p {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.profile-card .btn {
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* 탭 UI */
+.tab-container {
+    margin-top: 20px;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 10px 0;
+    font-size: 1rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* ==========================================================================
+   하단 네비게이션 바 (Bottom Nav)
+   ========================================================================== */
+#bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px; /* app-container와 동일하게 */
+    height: 70px;
+    background-color: var(--surface-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    z-index: 100;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    gap: 5px;
+}
+
+.nav-item .icon {
+    font-size: 1.5rem;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   애니메이션
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* 로딩 스피너 */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    text-align: center;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid var(--surface-hover);
+    border-top: 6px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   검색 결과 및 모달 관련 스타일
+   ========================================================================== */
+/* 리스트 컨테이너 (검색 결과, 플레이리스트 등) */
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface-color);
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.list-item:hover {
+    background-color: var(--surface-hover);
+}
+
+.list-item-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+    background-color: var(--border-color);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.list-item-info {
+    flex: 1;
+}
+
+.list-item-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.list-item-artist {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* 모달 팝업 공통 스타일 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background-color: var(--surface-color);
+    width: 90%;
+    max-width: 400px;
+    border-radius: var(--border-radius-lg);
+    padding: 30px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    animation: slideInUp 0.3s ease forwards;
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.close-btn:hover {
+    color: var(--text-color);
+}
+
+/* 곡 상세 모달 특화 스타일 */
+.modal-cover {
+    width: 120px;
+    height: 120px;
+    background-color: var(--border-color);
+    border-radius: 15px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+}
+
+.modal-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-actions .btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 플레이리스트 선택 리스트 항목 */
+.playlist-item {
+    background-color: var(--bg-color);
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-weight: bold;
+    border: 1px solid var(--border-color);
+    transition: border-color 0.2s;
+}
+
+.playlist-item:hover {
+    border-color: var(--primary-color);
+}
+
+/* 기분 선택 화면 스타일 */
+.mood-container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.mood-btn {
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+    border: 2px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.mood-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.mood-btn:active {
+    transform: scale(0.95);
+}
+
+

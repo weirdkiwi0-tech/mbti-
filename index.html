@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 뮤직 추천</title>
+    <!-- 구글 폰트 적용 (Pretendard) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark"> <!-- 기본 테마는 다크 모드로 설정합니다. -->
+
+    <div class="app-container">
+        
+        <!-- ========================================== -->
+        <!-- 1. 온보딩(설문조사) 화면 -->
+        <!-- ========================================== -->
+        <section id="onboarding-section" class="screen active">
+            <!-- 질문 1: 이름 & MBTI -->
+            <div id="step-1" class="survey-step active">
+                <h2>환영합니다! 👋</h2>
+                <p>당신에게 딱 맞는 음악을 찾아드릴게요.</p>
+                
+                <div class="input-group">
+                    <label for="user-name">닉네임이 무엇인가요?</label>
+                    <input type="text" id="user-name" placeholder="닉네임 입력">
+                </div>
+
+                <div class="input-group">
+                    <label for="user-mbti">MBTI가 무엇인가요?</label>
+                    <select id="user-mbti">
+                        <option value="">선택해주세요</option>
+                        <option value="INTJ">INTJ</option><option value="INTP">INTP</option>
+                        <option value="ENTJ">ENTJ</option><option value="ENTP">ENTP</option>
+                        <option value="INFJ">INFJ</option><option value="INFP">INFP</option>
+                        <option value="ENFJ">ENFJ</option><option value="ENFP">ENFP</option>
+                        <option value="ISTJ">ISTJ</option><option value="ISFJ">ISFJ</option>
+                        <option value="ESTJ">ESTJ</option><option value="ESFJ">ESFJ</option>
+                        <option value="ISTP">ISTP</option><option value="ISFP">ISFP</option>
+                        <option value="ESTP">ESTP</option><option value="ESFP">ESFP</option>
+                    </select>
+                </div>
+                <!-- MBTI를 모르는 분들을 위한 링크 제공 -->
+                <p class="small-text">MBTI를 모르시나요? <a href="https://www.16personalities.com/ko/무료-성격-유형-검사" target="_blank">무료 검사하기</a></p>
+                
+                <button class="btn primary-btn" onclick="nextStep(2)">다음으로</button>
+            </div>
+
+            <!-- 질문 2: 음악 취향 -->
+            <div id="step-2" class="survey-step">
+                <h2>당신의 음악 취향은? 🎵</h2>
+                <p>좋아하는 장르를 모두 선택해주세요.</p>
+                
+                <div class="taste-grid" id="taste-options">
+                    <!-- JavaScript에서 클릭 이벤트를 통해 선택 상태를 관리합니다. -->
+                    <button class="taste-btn" data-taste="pop">해외 팝</button>
+                    <button class="taste-btn" data-taste="indie">인디 음악</button>
+                    <button class="taste-btn" data-taste="rock">강렬한 락</button>
+                    <button class="taste-btn" data-taste="ballad">감성 발라드</button>
+                    <button class="taste-btn" data-taste="hiphop">힙합/R&B</button>
+                    <button class="taste-btn" data-taste="classic">클래식</button>
+                    <button class="taste-btn" id="taste-other-btn" data-taste="other">기타 (직접 입력)</button>
+                </div>
+                
+                <div class="input-group hidden" id="taste-other-input-group" style="margin-bottom: 30px;">
+                    <label for="taste-other-input">어떤 음악을 좋아하시나요?</label>
+                    <input type="text" id="taste-other-input" placeholder="예: J-POP, 재즈, 애니송 등">
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn secondary-btn" onclick="nextStep(1)">이전</button>
+                    <button class="btn primary-btn" onclick="nextStep(3)">다음으로</button>
+                </div>
+            </div>
+
+            <!-- 질문 3: 좋아하는 아티스트 -->
+            <div id="step-3" class="survey-step">
+                <h2>가장 좋아하는 아티스트는? 🎤</h2>
+                <p>당신의 최애 가수나 밴드를 알려주세요!</p>
+                
+                <div class="input-group" style="margin-bottom: 30px;">
+                    <label for="user-artist">아티스트 이름 (선택사항)</label>
+                    <input type="text" id="user-artist" placeholder="예: 아이유, 콜드플레이, 뉴진스 등">
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn secondary-btn" onclick="nextStep(2)">이전</button>
+                    <button class="btn primary-btn" onclick="nextStep(4)">다음으로</button>
+                </div>
+            </div>
+
+            <!-- 질문 4: 음악 앱 선택 -->
+            <div id="step-4" class="survey-step">
+                <h2>주로 사용하는 음악 앱은? 🎧</h2>
+                <p>추천된 노래를 바로 들을 수 있게 연결해 드릴게요.</p>
+                
+                <div class="theme-options" id="music-app-options">
+                    <!-- class를 theme-options와 재사용하되 버튼 종류만 다르게 합니다 -->
+                    <button class="music-app-btn" data-app="youtube">🔴 YouTube</button>
+                    <button class="music-app-btn" data-app="ytmusic">🎵 YouTube Music</button>
+                    <button class="music-app-btn" data-app="melon">🍈 멜론 (Melon)</button>
+                    <button class="music-app-btn" data-app="spotify">🟢 스포티파이</button>
+                    <button class="music-app-btn" data-app="apple">🍎 Apple Music</button>
+                    <button class="music-app-btn" data-app="genie">🧞 지니뮤직</button>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn secondary-btn" onclick="nextStep(3)">이전</button>
+                    <button class="btn primary-btn" onclick="nextStep(5)">다음으로</button>
+                </div>
+            </div>
+
+            <!-- 질문 5: 앱 테마 선택 -->
+            <div id="step-5" class="survey-step">
+                <h2>앱 테마 선택 🎨</h2>
+                <p>선호하는 디자인 스타일을 골라주세요.</p>
+                
+                <div class="theme-options">
+                    <button class="theme-btn" data-theme="theme-dark">🌙 다크 모드</button>
+                    <button class="theme-btn" data-theme="theme-light">☀️ 라이트 모드</button>
+                    <button class="theme-btn" data-theme="theme-colorful">🌈 컬러풀 모드</button>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn secondary-btn" onclick="nextStep(4)">이전</button>
+                    <button class="btn primary-btn" onclick="finishOnboarding()">시작하기!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 1.5 기분 체크 화면 (매일 첫 접속 시) -->
+        <!-- ========================================== -->
+        <section id="mood-check-section" class="screen hidden">
+            <div class="mood-container">
+                <h2>오늘의 기분은 어떠신가요? 😊</h2>
+                <p>기분에 맞는 음악을 추천해 드릴게요.</p>
+                <div class="mood-grid">
+                    <button class="mood-btn" data-mood="happy">😊 행복해요</button>
+                    <button class="mood-btn" data-mood="sad">😢 슬퍼요</button>
+                    <button class="mood-btn" data-mood="energetic">🔥 활기차요</button>
+                    <button class="mood-btn" data-mood="relaxed">☕ 편안해요</button>
+                    <button class="mood-btn" data-mood="gloomy">☁️ 우울해요</button>
+                    <button class="mood-btn" data-mood="excited">🥳 신나요</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 상단 네비게이션 바 (홈, 설정 화면에서 공통 노출) -->
+        <!-- ========================================== -->
+        <header id="top-nav" class="hidden">
+            <div class="logo">AI Music</div>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="노래, 아티스트 검색...">
+                <span id="search-btn" style="cursor: pointer;">🔍</span>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- 2. 메인 홈 화면 -->
+        <!-- ========================================== -->
+        <main id="home-section" class="screen hidden">
+            <!-- 로딩 화면 (초기 데이터 불러올 때 표시) -->
+            <div id="loading-spinner" class="loading-container hidden">
+                <div class="spinner"></div>
+                <p>AI가 맞춤형 추천 곡을 선별하고 있습니다... 🎧</p>
+                <p class="small-text" style="margin-top: 10px;">약 3~5초 정도 소요될 수 있습니다.</p>
+            </div>
+
+            <!-- 실제 추천 콘텐츠 (로딩 완료 후 표시) -->
+            <div id="home-content">
+                <!-- 메인 추천 곡 (가장 크게 보여줌) -->
+                <section class="hero-recommendation">
+                    <h3 class="hero-title">당신의 MBTI 맞춤 추천 곡</h3>
+                    <div class="scroll-container" id="hero-songs-container">
+                        <!-- JavaScript로 정보가 채워집니다. -->
+                    </div>
+                </section>
+
+                <!-- 개인화 맞춤 플레이리스트 (가로 스크롤) -->
+                <section class="playlist-section">
+                    <h3 class="section-title"><span id="user-greeting-name">사용자</span>님이 좋아할 만한 노래예용 ✨</h3>
+                    <p class="section-subtitle">지금까지의 취향을 분석한 결과입니다.</p>
+                    
+                    <div class="scroll-container" id="personalized-playlist">
+                        <!-- JavaScript로 여러 개의 곡 카드가 추가됩니다. -->
+                    </div>
+                </section>
+
+                <!-- 오늘의 기분 맞춤 추천 (가로 스크롤) -->
+                <section class="playlist-section" id="mood-recommendation-section">
+                    <h3 class="section-title">오늘 <span id="mood-text">행복한</span> 당신을 위한 추천 🎵</h3>
+                    <div class="scroll-container" id="mood-playlist">
+                        <!-- JavaScript로 곡 카드가 추가됩니다. -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- 3. 설정 및 보관함 화면 -->
+        <!-- ========================================== -->
+        <main id="settings-section" class="screen hidden">
+            <h2 class="page-title">내 정보 및 설정</h2>
+            
+            <div class="profile-card">
+                <h3>내 프로필</h3>
+                <p>닉네임: <span id="setting-name"></span></p>
+                <p>MBTI: <span id="setting-mbti"></span></p>
+                <p>최애 아티스트: <span id="setting-artist">없음</span></p>
+                <button class="btn secondary-btn" onclick="resetApp()">설정 초기화 (다시하기)</button>
+            </div>
+
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="saved-tab">저장한 노래</button>
+                    <button class="tab-btn" data-target="history-tab">청취 기록</button>
+                    <button class="tab-btn" data-target="playlist-tab">내 플레이리스트</button>
+                </div>
+                
+                <div class="tab-content active" id="saved-tab">
+                    <p>저장된 노래가 아직 없습니다. (추후 구현)</p>
+                </div>
+                <div class="tab-content" id="history-tab">
+                    <p>최근 들은 노래 기록입니다. (추후 구현)</p>
+                </div>
+                <div class="tab-content" id="playlist-tab">
+                    <p>내가 만든 플레이리스트입니다. (추후 구현)</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- 4. 검색 결과 화면 -->
+        <!-- ========================================== -->
+        <main id="search-section" class="screen hidden">
+            <button class="btn secondary-btn" onclick="switchTab('home')" style="margin-bottom: 20px;">← 홈으로 돌아가기</button>
+            <h2 class="page-title">검색 결과</h2>
+            <p id="search-query-display" class="section-subtitle"></p>
+            <div id="search-results-container" class="list-container">
+                <!-- JavaScript로 검색 결과 리스트가 채워집니다. -->
+            </div>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- 하단 네비게이션 바 (홈, 설정 이동) -->
+        <!-- ========================================== -->
+        <nav id="bottom-nav" class="hidden">
+            <button class="nav-item active" onclick="switchTab('home')">
+                <span class="icon">🏠</span>
+                <span>홈</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('settings')">
+                <span class="icon">⚙️</span>
+                <span>설정</span>
+            </button>
+        </nav>
+
+        <!-- ========================================== -->
+        <!-- 모달 팝업 영역 -->
+        <!-- ========================================== -->
+        
+        <!-- 1. 곡 상세 모달 -->
+        <div id="song-detail-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('song-detail-modal')">&times;</span>
+                <div class="modal-cover">🎵</div>
+                <h3 id="modal-song-title">노래 제목</h3>
+                <p id="modal-song-artist" class="modal-subtitle">아티스트</p>
+                <div class="modal-actions">
+                    <button class="btn primary-btn" id="modal-listen-btn">▶️ 노래 듣러가기</button>
+                    <button class="btn secondary-btn" id="modal-save-btn">❤️ 저장하기</button>
+                    <button class="btn secondary-btn" id="modal-playlist-btn">📂 플리 추가</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 플레이리스트 추가 모달 -->
+        <div id="playlist-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('playlist-modal')">&times;</span>
+                <h3>플레이리스트 선택</h3>
+                <div class="input-group" style="margin-top: 15px;">
+                    <input type="text" id="new-playlist-input" placeholder="새 플레이리스트 이름 입력">
+                    <button class="btn primary-btn" onclick="createNewPlaylist()" style="margin-top: 10px; width: 100%;">새로 만들기</button>
+                </div>
+                <hr style="border-color: var(--border-color); margin: 20px 0;">
+                <p class="small-text" style="margin-bottom: 10px;">또는 기존 플레이리스트에 추가하세요:</p>
+                <div id="playlist-options" class="list-container">
+                    <!-- 기존 플레이리스트 목록이 렌더링됩니다. -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
